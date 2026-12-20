@@ -1342,8 +1342,11 @@
     const shopLink = el("redeemShopLink");
     if (shopLink) {
       shopLink.textContent = cfg.redeemShopText;
-      if (serverPayments.cn_buy_code_url) {
-        shopLink.href = serverPayments.cn_buy_code_url;
+      const targetShopUrl = selectedPlan === "pass"
+        ? (serverPayments.cn_pass_code_url || serverPayments.cn_buy_code_url)
+        : (serverPayments.cn_single_code_url || serverPayments.cn_buy_code_url);
+      if (targetShopUrl && market === "cn") {
+        shopLink.href = targetShopUrl;
         shopLink.classList.remove("hidden");
       } else {
         shopLink.classList.add("hidden");

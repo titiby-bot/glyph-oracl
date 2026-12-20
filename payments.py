@@ -57,7 +57,8 @@ def get_payment_capabilities(env: dict) -> dict:
     has_creem = bool(env.get("CREEM_API_KEY"))
     has_lemon = bool(env.get("LEMONSQUEEZY_SINGLE_URL") or env.get("LEMONSQUEEZY_PASS_URL"))
     has_xunhu = bool(env.get("XUNHUPAY_APPID") and env.get("XUNHUPAY_APPSECRET"))
-    buy_code_url = (env.get("CN_BUY_CODE_URL") or "").strip()
+    single_code_url = (env.get("CN_SINGLE_CODE_URL") or env.get("CN_BUY_CODE_URL") or "").strip()
+    pass_code_url = (env.get("CN_PASS_CODE_URL") or single_code_url).strip()
 
     global_provider = (
         "stripe"
@@ -67,13 +68,15 @@ def get_payment_capabilities(env: dict) -> dict:
     cn_provider = (
         "xunhupay"
         if has_xunhu
-        else ("code_shop" if buy_code_url else ("redeem_only" if mode == "live" else "sandbox"))
+        else ("code_shop" if single_code_url else ("redeem_only" if mode == "live" else "sandbox"))
     )
     return {
         "payment_mode": mode,
         "cn_provider": cn_provider,
         "global_provider": global_provider,
-        "cn_buy_code_url": buy_code_url,
+        "cn_buy_code_url": single_code_url,
+        "cn_single_code_url": single_code_url,
+        "cn_pass_code_url": pass_code_url,
         "redeem_enabled": True,
     }
 

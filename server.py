@@ -862,12 +862,13 @@ class GlyphOracleHandler(BaseHTTPRequestHandler):
                     )
 
                 if provider == "code_shop":
+                    shop_url = caps["cn_pass_code_url"] if plan == "pass" else caps["cn_single_code_url"]
                     return self._send_json(
                         200,
                         {
                             "ok": True,
                             "mode": "code_shop",
-                            "buy_code_url": caps["cn_buy_code_url"],
+                            "buy_code_url": shop_url,
                         },
                     )
 
