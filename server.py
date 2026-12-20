@@ -1125,10 +1125,8 @@ def get_lan_ip() -> str:
 
 
 def main():
-    try:
+    if not os.environ.get("SKIP_DNS_CHECK"):
         socket.gethostbyname("api.minimaxi.com")
-    except Exception:
-        pass
     port = int(os.environ.get("PORT", "8765"))
     host = os.environ.get("HOST", "0.0.0.0")
     server = ThreadingHTTPServer((host, port), GlyphOracleHandler)
