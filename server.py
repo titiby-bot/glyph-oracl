@@ -1105,6 +1105,15 @@ class GlyphOracleHandler(BaseHTTPRequestHandler):
 
 
 def get_lan_ip() -> str:
+    # Prefer physical Wi-Fi en0 private LAN IP (192.168.x.x / 10.x.x.x) even when VPN is active
+    try:
+        import subprocess
+        out = subprocess.check_output(["ifconfig", "en0"], text=True, timeout=1.5)
+        m = re.search(r"\binet\s+(192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+)\b", out)
+        if m:
+            return m.group(1)
+    except Exception:
+        pass
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         s.connect(("8.8.8.8", 80))
