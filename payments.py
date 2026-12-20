@@ -268,7 +268,9 @@ def create_xunhupay_checkout(
         "callback_url": f"{public_base}/?r={reading_id}",
         "nonce_str": order_id[-10:],
     }
-    if is_mobile:
+    # Personal Xunhupay accounts work out-of-the-box via universal `url` cashier without extra WAP whitelist;
+    # only send type=WAP if explicitly enabled via XUNHUPAY_USE_WAP=1.
+    if is_mobile and (env.get("XUNHUPAY_USE_WAP") or "").strip() == "1":
         params["type"] = "WAP"
         params["wap_url"] = public_base
         params["wap_name"] = "一字触机"
@@ -279,7 +281,7 @@ def create_xunhupay_checkout(
         gateway,
         data=encoded,
         method="POST",
-        headers={"Content-Type": "application/x-www-form-urlencoded"},
+        headers={"Content-Type": "application/x-www-form-urlencoded", "Referer": public_base},
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
         body = json.loads(resp.read().decode("utf-8"))
@@ -288,12 +290,38 @@ def create_xunhupay_checkout(
         raise RuntimeError(body.get("errmsg") or "WeChat payment gateway error")
 
     return {
-        "mode": "redirect" if is_mobile and body.get("url") else "wechat_qr",
+        "mode": "redirect" if (is_mobile and body.get("url")) else "wechat_qr",
         "provider": "xunhupay",
         "checkout_url": body.get("url") or "",
         "qr_image_url": body.get("url_qrcode") or "",
         "external_id": str(body.get("openid") or ""),
     }
+
+
+def query_xunhupay_order(env: dict, order_id: str) -> bool:
+    """Actively query Xunhupay order status on return_url redirect to avoid webhook race conditions."""
+    appid = (env.get("XUNHUPAY_APPID") or "").strip()
+    secret = (env.get("XUNHUPAY_APPSECRET") or "").strip()
+    if not appid or not secret or not order_id:
+        return False
+    query_url = (env.get("XUNHUPAY_QUERY_URL") or "https://api.xunhupay.com/payment/query.html").strip()
+    params = {
+        "appid": appid,
+        "out_trade_order": order_id,
+        "time": str(int(time.time())),
+        "nonce_str": secrets.token_hex(6) if "secrets" in globals() else order_id[-10:],
+    }
+    params["hash"] = _xunhupay_sign(params, secret)
+    req = urllib.request.Request(
+        query_url,
+        data=urllib.parse.urlencode(params).encode("utf-8"),
+        method="POST",
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        body = json.loads(resp.read().decode("utf-8"))
+    data = body.get("data") or {}
+    return int(body.get("errcode", -1)) == 0 and data.get("status") == "OD"
 
 
 def verify_xunhupay_webhook(form_dict: dict, appsecret: str) -> tuple:

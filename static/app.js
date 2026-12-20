@@ -92,7 +92,7 @@
       plan2Desc: "随时可测 3 件事 · 含每日心象校准签 · 永久有效",
       plan2Cta: "微信支付 ¥16.8 开通三次卡（体验模式）",
       plan2CtaLive: "微信支付 ¥16.8 开通三次卡",
-      redeemToggle: "已有启封口令码 / 小红书兑换码？点此输入 →",
+      redeemToggle: "使用 VIP / 礼遇口令启封 →",
       redeemPlaceholder: "输入8位启封口令码",
       redeemBtn: "启封",
       redeemShopText: "✦ 点击前往自动发卡页获取启封口令码 →",

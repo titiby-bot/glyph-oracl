@@ -43,6 +43,7 @@ from payments import (
     create_stripe_checkout,
     create_xunhupay_checkout,
     get_payment_capabilities,
+    query_xunhupay_order,
     verify_stripe_session,
     verify_stripe_webhook,
     verify_xunhupay_webhook,
@@ -590,19 +591,29 @@ class GlyphOracleHandler(BaseHTTPRequestHandler):
             if not order:
                 return self._send_json(404, {"ok": False, "error": "Order not found"})
 
-            # Synchronous Stripe redirect verification
-            if order["status"] != "paid" and session_id:
+            # Synchronous Stripe or Xunhupay redirect verification
+            if order["status"] != "paid":
                 env = load_app_env()
                 try:
-                    paid, verified_oid = verify_stripe_session(env, session_id)
-                    if paid and (not verified_oid or verified_oid == order_id):
-                        order = STORE.mark_order_paid(order_id, external_id=session_id)
+                    if session_id and order["provider"] == "stripe":
+                        paid, verified_oid = verify_stripe_session(env, session_id)
+                        if paid and (not verified_oid or verified_oid == order_id):
+                            order = STORE.mark_order_paid(order_id, external_id=session_id)
+                            STORE.log_event(
+                                "payment_success",
+                                market=order["market"],
+                                client_id=order["client_id"],
+                                reading_id=order["reading_id"],
+                                meta={"provider": "stripe", "plan": order["plan"]},
+                            )
+                    elif order["provider"] == "xunhupay" and query_xunhupay_order(env, order_id):
+                        order = STORE.mark_order_paid(order_id, external_id="xunhupay_query")
                         STORE.log_event(
                             "payment_success",
-                            market=order["market"],
+                            market="cn",
                             client_id=order["client_id"],
                             reading_id=order["reading_id"],
-                            meta={"provider": "stripe", "plan": order["plan"]},
+                            meta={"provider": "xunhupay_query", "plan": order["plan"]},
                         )
                 except Exception:
                     traceback.print_exc()
