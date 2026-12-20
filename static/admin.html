@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一字触机 · 创始人数据与发卡后台</title>
+  <style>
+    :root {
+      --bg: #0b0a0e;
+      --card: #151318;
+      --border: rgba(226, 188, 115, 0.24);
+      --gold: #e8c47a;
+      --gold-soft: #c9a763;
+      --text: #f3ede2;
+      --muted: #9a9183;
+      --red: #c94038;
+      --green: #4fb37b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      padding: 24px 16px 60px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    h1 { font-size: 20px; color: var(--gold); letter-spacing: 1px; }
+    .sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .pill {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      background: rgba(232, 196, 122, 0.08);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .stat-val { font-size: 24px; font-weight: 700; color: var(--gold); }
+    .stat-rate { font-size: 12px; color: var(--green); margin-top: 4px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .panel h2 { font-size: 15px; color: var(--gold); margin-bottom: 14px; }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    select, input, button {
+      background: #0d0c10;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    button {
+      background: linear-gradient(135deg, #e5c176, #b8893a);
+      color: #151008;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+    pre {
+      background: #09080c;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+      color: #f6dfaa;
+      max-height: 200px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    th { color: var(--muted); font-weight: 500; }
+    a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>☲ 一字触机 · 创始人增长与发卡中台</h1>
+      <p class="sub" id="envStatus">正在读取实时漏斗与支付通道状态…</p>
+    </div>
+    <div>
+      <span class="pill" id="payBadge">加载中</span>
+    </div>
+  </header>
+
+  <div class="grid" id="funnelGrid"></div>
+
+  <section class="panel">
+    <h2>✦ 一键批量生成「启封口令码」（可用于小红书 / 面包多 / 微信私域收款自动发货）</h2>
+    <div class="form-row">
+      <select id="codeMarket">
+        <option value="cn">国内版 (CN ¥)</option>
+        <option value="global">海外版 (Global $)</option>
+        <option value="any">双端通用</option>
+      </select>
+      <select id="codePlan">
+        <option value="single">单次深度破局处方 (¥3.9 / $1.99)</option>
+        <option value="pass">三次随心卡 / 7日畅测卡 (¥16.8 / $6.99)</option>
+      </select>
+      <input type="number" id="codeCount" value="20" min="1" max="200" style="width:90px" />
+      <input type="text" id="codeNote" placeholder="批次备注（如：小红书首批）" />
+      <button type="button" id="btnGenCodes">生成口令并复制</button>
+    </div>
+    <pre id="generatedOut">尚未生成新批次（内置永久测试口令：VIP8-8888）</pre>
+  </section>
+
+  <section class="panel">
+    <h2>✦ 最近真实测字记录（点击 ID 可直接打开用户持久化结果页）</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>时间</th>
+            <th>版本</th>
+            <th>字</th>
+            <th>所问之事</th>
+            <th>来源裂变码</th>
+            <th>付费状态</th>
+            <th>链接</th>
+          </tr>
+        </thead>
+        <tbody id="recentBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    let adminKey = params.get("key") || localStorage.getItem("glyph_admin_key") || "";
+    if (!adminKey) {
+      adminKey = prompt("请输入 ADMIN_TOKEN（见项目 .env 文件或启动日志）：") || "";
+    }
+    if (adminKey) localStorage.setItem("glyph_admin_key", adminKey);
+
+    function cnt(obj, ev) {
+      return (obj && obj[ev] && obj[ev].events) || 0;
+    }
+    function pct(num, den) {
+      if (!den) return "0%";
+      return ((num / den) * 100).toFixed(1) + "%";
+    }
+
+    async function loadStats() {
+      const resp = await fetch("/api/admin/stats?days=30", {
+        headers: { "X-Admin-Token": adminKey }
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) {
+        document.getElementById("envStatus").textContent = "鉴权失败，请在网址后附带 ?key=你的ADMIN_TOKEN";
+        return;
+      }
+      const p = data.payments;
+      document.getElementById("payBadge").textContent =
+        `国内支付: ${p.cn_provider} | 海外支付: ${p.global_provider}`;
+      document.getElementById("envStatus").textContent =
+        `当前分享基准域名: ${data.public_base_url} （近30天实时漏斗）`;
+
+      const f = data.stats.funnel.all || {};
+      const cover = cnt(f, "cover_view");
+      const qr = cnt(f, "qr_referral_visit");
+      const enter = cnt(f, "enter_sanctuary");
+      const divine = cnt(f, "divine_complete");
+      const poster = cnt(f, "poster_open") + cnt(f, "poster_save");
+      const payClick = cnt(f, "paywall_click");
+      const paid = cnt(f, "payment_success");
+
+      const cards = [
+        { label: "封面访问量 (含扫码回流)", val: cover, rate: `扫码裂变回流: ${qr} 次` },
+        { label: "启封入阵 (封面点击率)", val: enter, rate: `转化率 ${pct(enter, cover)}` },
+        { label: "完成手写解字", val: divine, rate: `完笔率 ${pct(divine, enter || cover)}` },
+        { label: "黑金灵签卡唤起/保存", val: poster, rate: `签卡分享意愿 ${pct(poster, divine)}` },
+        { label: "点击解锁付费墙", val: payClick, rate: `付费意愿 ${pct(payClick, divine)}` },
+        { label: "成功解锁 / 订单完成", val: paid, rate: `付费成交率 ${pct(paid, divine)}` },
+      ];
+      const grid = document.getElementById("funnelGrid");
+      grid.innerHTML = cards.map(c => `
+        <div class="stat-card">
+          <div class="stat-label">${c.label}</div>
+          <div class="stat-val">${c.val}</div>
+          <div class="stat-rate">${c.rate}</div>
+        </div>
+      `).join("");
+
+      const tbody = document.getElementById("recentBody");
+      tbody.innerHTML = (data.stats.recent_readings || []).map(r => {
+        const dt = new Date(r.created_at * 1000).toLocaleString();
+        const q = (r.question || "[盲写潜意识投射]").slice(0, 32);
+        const st = r.is_unlocked ? `<span style="color:#4fb37b">已解锁 (${r.unlock_plan || "paid"})</span>` : "免费初断";
+        return `<tr>
+          <td>${dt}</td>
+          <td>${r.market.toUpperCase()}</td>
+          <td><strong>${r.hint_char || "自由"}</strong></td>
+          <td>${q}</td>
+          <td>${r.ref_id || "-"}</td>
+          <td>${st}</td>
+          <td><a href="/?r=${r.id}&market=${r.market}" target="_blank">${r.id}</a></td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.getElementById("btnGenCodes").addEventListener("click", async () => {
+      const resp = await fetch("/api/admin/codes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Token": adminKey },
+        body: JSON.stringify({
+          market: document.getElementById("codeMarket").value,
+          plan: document.getElementById("codePlan").value,
+          count: Number(document.getElementById("codeCount").value || 20),
+          note: document.getElementById("codeNote").value
+        })
+      });
+      const data = await resp.json();
+      if (data.ok) {
+        const txt = data.codes.join("\n");
+        document.getElementById("generatedOut").textContent = txt;
+        navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {});
+      }
+    });
+
+    loadStats();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1861 @@
+/* ==========================================================================
+   FROSTED OBSIDIAN CRYSTAL & MOLTEN GOLD CALLIGRAPHY SANCTUARY
+   Radix 12-Step Dark Gold / Sand / Ruby Perceptual Scale + Mystical Display Fonts
+   Mobile & iPad Touch-First Architecture
+   ========================================================================== */
+
+:root {
+  --obsidian-1: #07070a;
+  --obsidian-2: #0e0e13;
+
+  --glass-altar: linear-gradient(
+    145deg,
+    rgba(38, 33, 27, 0.30) 0%,
+    rgba(15, 15, 22, 0.18) 52%,
+    rgba(34, 27, 20, 0.32) 100%
+  );
+  --glass-card: linear-gradient(
+    165deg,
+    rgba(30, 26, 22, 0.56) 0%,
+    rgba(14, 14, 19, 0.68) 100%
+  );
+  --glass-pill: rgba(255, 244, 218, 0.055);
+
+  --gold-border-soft: rgba(226, 191, 120, 0.15);
+  --gold-border-mid: rgba(238, 206, 142, 0.28);
+  --gold-border-bright: rgba(246, 222, 166, 0.52);
+
+  --gold-9: #c99e52;
+  --gold-10: #e2bc73;
+  --gold-11: #f2d99d;
+  --gold-12: #faf3e3;
+
+  --ash-10: #7f786d;
+  --ash-11: #aba396;
+
+  --cinnabar: #c8372d;
+  --cinnabar-dark: #8a1d16;
+  --cinnabar-glow: rgba(208, 56, 45, 0.52);
+  --jade-science: #7ecbb7;
+
+  --font-engraved: "Cinzel", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  --font-mystic: "Cormorant Garamond", "Songti SC", "STSong", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Text", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", "Menlo", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  min-height: 100dvh;
+  background-color: var(--obsidian-1);
+  color: var(--gold-12);
+  font-family: var(--font-body);
+  line-height: 1.58;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   BACKGROUND COSMOS & EASTERN ASTROLABE (Visible through Frosted Crystal!)
+   ========================================================================== */
+.cosmos-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle 340px at 50% 46%, rgba(214, 168, 86, 0.18), transparent 72%),
+    radial-gradient(circle 260px at 32% 35%, rgba(196, 55, 45, 0.10), transparent 70%),
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(185, 145, 76, 0.14), transparent 70%),
+    radial-gradient(ellipse 100% 70% at 50% 105%, #121017 0%, #07070a 80%);
+}
+
+.nebula-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+}
+
+.nebula-gold {
+  width: 290px;
+  height: 290px;
+  top: 33%;
+  left: 50%;
+  margin-left: -145px;
+  background: radial-gradient(circle, rgba(228, 184, 98, 0.28), rgba(180, 120, 42, 0.04) 70%);
+  animation: breatheNebula 7.5s ease-in-out infinite alternate;
+}
+
+.nebula-crimson {
+  width: 220px;
+  height: 220px;
+  top: 47%;
+  left: 54%;
+  margin-left: -110px;
+  background: radial-gradient(circle, rgba(200, 55, 45, 0.19), transparent 72%);
+  animation: breatheNebula 9.5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes breatheNebula {
+  0% { transform: scale(0.92) translate(-10px, -6px); opacity: 0.72; }
+  100% { transform: scale(1.12) translate(12px, 10px); opacity: 1; }
+}
+
+.astrolabe-wrap {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 620px;
+  height: 620px;
+  margin-left: -310px;
+  margin-top: -310px;
+  opacity: 0.30;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+body.ritual-active .astrolabe-wrap {
+  opacity: 0.72;
+  transform: scale(0.86);
+}
+
+.astro-outer {
+  position: absolute;
+  inset: 0;
+  animation: spinCW 96s linear infinite;
+}
+
+.astro-inner {
+  position: absolute;
+  inset: 70px;
+  animation: spinCCW 66s linear infinite;
+}
+
+body.ritual-active .astro-outer { animation-duration: 14s; }
+body.ritual-active .astro-inner { animation-duration: 9s; }
+
+@keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+/* ==========================================================================
+   MOBILE & IPAD SHELL + HEADER
+   ========================================================================== */
+.sanctuary-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 460px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 14px 20px 38px;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .sanctuary-shell {
+    max-width: 510px;
+    padding: 24px 26px 48px;
+  }
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0 16px;
+  transition: opacity 0.4s ease;
+}
+
+body.ritual-active .app-header {
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.trigram-mark {
+  color: var(--gold-10);
+  font-size: 15px;
+  text-shadow: 0 0 12px rgba(226, 188, 115, 0.5);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-engraved);
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--gold-11);
+  white-space: nowrap;
+  text-shadow: 0 0 20px rgba(226, 188, 115, 0.24);
+}
+
+.market-pill-group {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border-soft);
+  flex-shrink: 0;
+}
+
+.market-opt {
+  border: none;
+  background: transparent;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ash-11);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.market-opt.active {
+  background: linear-gradient(135deg, #e0ba72, #a27834);
+  color: #110d07;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(214, 168, 86, 0.28);
+}
+
+/* ==========================================================================
+   SHARED FROSTED CRYSTAL SURFACES & BUTTONS
+   ========================================================================== */
+.screen-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  animation: fadeFloatIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeFloatIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.frosted-card {
+  background: var(--glass-card);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--gold-border-mid);
+  border-radius: 24px;
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.62),
+    inset 0 1.2px 1px rgba(255, 244, 214, 0.24);
+}
+
+.frosted-seg-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--gold-border-soft);
+  padding: 4px;
+  border-radius: 15px;
+  margin-bottom: 14px;
+}
+
+.lens-bar {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 10px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 4px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ash-11);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.seg-btn.active {
+  background: rgba(226, 188, 115, 0.16);
+  color: var(--gold-11);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 242, 205, 0.28);
+}
+
+.cast-btn {
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 217, 157, 0.42);
+  background: linear-gradient(135deg, rgba(62, 49, 29, 0.72) 0%, rgba(20, 17, 13, 0.85) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--gold-11);
+  font-family: var(--font-engraved);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(214, 168, 86, 0.14),
+    inset 0 1px 0 rgba(255, 240, 200, 0.3);
+  transition: all 0.25s ease;
+}
+
+.cast-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.cast-btn:disabled {
+  opacity: 0.32;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+body.ritual-active .cast-btn {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.seal-gem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #d84338, #8c1e16);
+  color: #fff8f5;
+  font-family: "Songti SC", serif;
+  font-size: 11px;
+  letter-spacing: 0;
+  box-shadow: 0 0 12px var(--cinnabar-glow);
+}
+
+/* ==========================================================================
+   SCREEN 0: HYPNOTIC EASTERN MYSTICISM COVER PORTAL
+   ========================================================================== */
+.cover-view {
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 10px 4px 12px;
+  min-height: calc(100dvh - 86px);
+}
+
+.cover-dust-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover-centerpiece {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto 0;
+  width: 100%;
+}
+
+.portal-medallion {
+  position: relative;
+  width: 248px;
+  height: 248px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 26px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.portal-halo {
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 190, 106, 0.26) 0%,
+    rgba(196, 55, 45, 0.11) 52%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  animation: pulsePortalHalo 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulsePortalHalo {
+  0% { transform: scale(0.92); opacity: 0.68; }
+  100% { transform: scale(1.12); opacity: 1; }
+}
+
+.portal-ring-outer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spinCW 46s linear infinite;
+}
+
+.portal-trigram-orbit {
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  animation: spinCCW 36s linear infinite;
+}
+
+.portal-trigram-orbit span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 11px;
+  color: rgba(242, 217, 157, 0.56);
+  transform:
+    translate(-50%, -50%)
+    rotate(calc(var(--i) * 45deg))
+    translateY(-94px);
+}
+
+.portal-crystal-core {
+  position: relative;
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    rgba(42, 36, 28, 0.46) 0%,
+    rgba(14, 14, 20, 0.62) 60%,
+    rgba(36, 28, 20, 0.50) 100%
+  );
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(246, 222, 166, 0.45);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.78),
+    0 0 34px rgba(226, 188, 115, 0.18),
+    inset 0 1.5px 2px rgba(255, 246, 220, 0.42),
+    inset 0 -14px 28px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portal-medallion:hover .portal-crystal-core,
+.portal-medallion:active .portal-crystal-core {
+  transform: scale(1.05);
+}
+
+.morph-glyph {
+  font-family: "Kaiti SC", "STKaiti", "Songti SC", serif;
+  font-size: 68px;
+  background: linear-gradient(180deg, #fff4d2 0%, #e4be74 55%, #b38338 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(238, 198, 116, 0.48));
+  transition: opacity 0.55s ease, transform 0.55s ease, filter 0.55s ease;
+}
+
+.morph-glyph.fading {
+  opacity: 0;
+  transform: scale(0.88) translateY(-6px);
+  filter: blur(5px);
+}
+
+.core-cinnabar-dot {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #d94338, #8c1d15);
+  border: 1px solid rgba(255, 200, 190, 0.5);
+  color: #fff8f5;
+  font-family: "Songti SC", serif;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px var(--cinnabar-glow);
+}
+
+.cover-eyebrow {
+  font-family: var(--font-engraved);
+  font-size: 10.5px;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--gold-10);
+  opacity: 0.9;
+  margin-bottom: 10px;
+}
+
+.cover-headline {
+  font-family: var(--font-engraved);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  line-height: 1.18;
+  background: linear-gradient(180deg, #fff7df 0%, #ebd096 48%, #bc8f43 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 10px 34px rgba(214, 168, 86, 0.22);
+  margin-bottom: 12px;
+}
+
+body[data-market="global"] .cover-headline {
+  font-size: 35px;
+  letter-spacing: 4.5px;
+}
+
+.cover-tagline {
+  font-family: var(--font-mystic);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.44;
+  color: var(--gold-12);
+  opacity: 0.92;
+  max-width: 340px;
+  margin-bottom: 20px;
+}
+
+.cover-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cover-pillars span {
+  font-size: 11px;
+  color: var(--ash-11);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--gold-border-soft);
+  padding: 4px 11px;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+}
+
+.cover-cta-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: 12px;
+}
+
+.portal-enter-btn {
+  position: relative;
+  width: 100%;
+  padding: 17px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 224, 168, 0.58);
+  background: linear-gradient(135deg, rgba(78, 60, 34, 0.82) 0%, rgba(24, 19, 14, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #fff3d1;
+  font-family: var(--font-engraved);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.75),
+    0 0 32px rgba(226, 188, 115, 0.24),
+    inset 0 1.5px 1px rgba(255, 244, 210, 0.38);
+  transition: transform 0.2s ease;
+}
+
+.portal-enter-btn:active {
+  transform: scale(0.982);
+}
+
+.portal-btn-aura {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 242, 200, 0.22),
+    transparent
+  );
+  animation: shimmerSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmerSweep {
+  0% { left: -80%; }
+  65%, 100% { left: 130%; }
+}
+
+.cover-footnote {
+  margin-top: 11px;
+  font-size: 11.5px;
+  color: var(--ash-10);
+  letter-spacing: 0.4px;
+}
+
+/* ==========================================================================
+   SCREEN 1: FOCUS INQUIRY
+   ========================================================================== */
+.crest-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.trigram-strip {
+  font-size: 10.5px;
+  letter-spacing: 7px;
+  color: var(--gold-9);
+  opacity: 0.82;
+}
+
+.step-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--ash-10);
+}
+
+.hero-prompt {
+  font-family: var(--font-mystic);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--gold-12);
+  margin-bottom: 6px;
+}
+
+body[data-market="global"] .hero-prompt {
+  font-style: italic;
+  font-size: 30px;
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: var(--ash-11);
+  margin-bottom: 18px;
+}
+
+.ask-card {
+  padding: 18px 18px 14px;
+  margin-bottom: 14px;
+}
+
+.ask-card textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 16px; /* Prevents iOS auto-zoom */
+  color: var(--gold-12);
+  line-height: 1.55;
+  resize: none;
+  outline: none;
+}
+
+.ask-card textarea::placeholder {
+  color: var(--ash-10);
+}
+
+.compare-drawer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--gold-border-soft);
+}
+
+.compare-toggle-btn {
+  border: none;
+  background: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gold-10);
+  cursor: pointer;
+  text-align: left;
+}
+
+.compare-drawer.auto-active .compare-toggle-btn {
+  color: var(--gold-11);
+  font-weight: 600;
+}
+
+.compare-input-wrap {
+  margin-top: 8px;
+}
+
+.compare-input-wrap input {
+  width: 100%;
+  border: 1px solid var(--gold-border-mid);
+  border-radius: 12px;
+  background: rgba(8, 8, 12, 0.55);
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--gold-12);
+  outline: none;
+}
+
+.compare-input-wrap input::placeholder {
+  color: var(--ash-10);
+}
+
+.curated-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.curated-chip {
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--gold-border-soft);
+  border-radius: 15px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: var(--ash-11);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: all 0.18s;
+}
+
+.curated-chip::after {
+  content: "✦";
+  font-size: 11px;
+  color: var(--gold-9);
+  flex-shrink: 0;
+}
+
+.curated-chip:hover,
+.curated-chip:active {
+  background: rgba(226, 188, 115, 0.10);
+  border-color: var(--gold-border-mid);
+  color: var(--gold-12);
+}
+
+.bottom-cta-stack {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cta-whisper-link {
+  border: none;
+  background: none;
+  font-size: 12.5px;
+  color: var(--ash-11);
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.cta-whisper-link:hover {
+  color: var(--gold-11);
+}
+
+/* ==========================================================================
+   SCREEN 2: FROSTED CRYSTAL CALLIGRAPHY ALTAR & 4-PHASE WAITING CEREMONY
+   ========================================================================== */
+.draw-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  transition: opacity 0.4s ease;
+}
+
+body.ritual-active .draw-topbar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glass-nav-btn {
+  border: 1px solid var(--gold-border-soft);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--gold-11);
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.whisper-q {
+  font-family: var(--font-mystic);
+  font-style: italic;
+  font-size: 14.5px;
+  color: var(--ash-11);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  text-align: center;
+}
+
+/* Mini Borderless Memory Pill (keeps reference out of canvas so spatial traits remain 100% authentic!) */
+.mini-ref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--gold-border-mid);
+  background: rgba(226, 188, 115, 0.12);
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mini-ref-label {
+  font-size: 10px;
+  color: var(--ash-11);
+}
+
+.mini-ref-char {
+  font-family: "Kaiti SC", "STKaiti", "Songti SC", serif;
+  font-size: 17px;
+  color: var(--gold-11);
+  line-height: 1;
+}
+
+.altar-instruction {
+  font-size: 12px;
+  color: var(--ash-11);
+  text-align: center;
+  margin-bottom: 11px;
+  transition: opacity 0.35s;
+}
+
+body.ritual-active .altar-instruction {
+  opacity: 0;
+}
+
+/* Sigil / Free-Intuition Mode Tray */
+.sigil-tray {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 2px 12px;
+  scrollbar-width: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.sigil-tray::-webkit-scrollbar { display: none; }
+
+body.ritual-active .sigil-tray {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+}
+
+.sigil-pill {
+  flex-shrink: 0;
+  min-width: 58px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 232, 185, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--ash-11);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+}
+
+.sigil-pill .s-glyph {
+  font-family: "Kaiti SC", "STKaiti", "Songti SC", serif;
+  font-size: 19px;
+  color: var(--gold-11);
+  line-height: 1;
+}
+
+.sigil-pill .s-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.sigil-pill .s-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gold-12);
+  line-height: 1.15;
+}
+
+.sigil-pill .s-sub {
+  font-size: 9.5px;
+  color: var(--ash-10);
+}
+
+.sigil-pill.active {
+  background: rgba(226, 188, 115, 0.16);
+  border-color: var(--gold-border-bright);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.38),
+    0 0 16px rgba(226, 188, 115, 0.18),
+    inset 0 1px 0 rgba(255, 245, 220, 0.34);
+}
+
+.sigil-pill.active .s-sub {
+  color: var(--gold-10);
+}
+
+/* THE TRANSLUCENT SMOKED FROSTED-GLASS CALLIGRAPHY ALTAR */
+.frosted-altar {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  background: var(--glass-altar);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(242, 215, 155, 0.26);
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.70),
+    0 0 1px 1px rgba(0, 0, 0, 0.5),
+    inset 0 1.5px 1px rgba(255, 244, 214, 0.34),
+    inset 1px 0 1px rgba(255, 236, 190, 0.12),
+    inset 0 -18px 36px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  margin-bottom: 13px;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease, border-color 0.7s ease;
+}
+
+.frosted-altar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 246, 225, 0.10) 0%,
+    rgba(255, 255, 255, 0.01) 38%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(226, 188, 115, 0.06) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.ritual-active .frosted-altar {
+  transform: scale(1.024) translateY(-4px);
+  border-color: rgba(242, 217, 157, 0.58);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.84),
+    0 0 50px rgba(226, 188, 115, 0.22),
+    inset 0 1.5px 2px rgba(255, 246, 220, 0.5),
+    inset 0 0 42px rgba(214, 168, 86, 0.12);
+}
+
+.frosted-altar.seal-impact {
+  animation: sealThud 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes sealThud {
+  0% { transform: scale(1.05); }
+  28% { transform: scale(0.982) translateY(3px); }
+  60% { transform: scale(1.028) translateY(-2px); }
+  100% { transform: scale(1.024) translateY(-4px); }
+}
+
+.glass-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(242, 217, 157, 0.38);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 4;
+}
+.gc-tl { top: 15px; left: 15px; border-width: 1px 0 0 1px; border-top-left-radius: 6px; }
+.gc-tr { top: 15px; right: 15px; border-width: 1px 1px 0 0; border-top-right-radius: 6px; }
+.gc-bl { bottom: 15px; left: 15px; border-width: 0 0 1px 1px; border-bottom-left-radius: 6px; }
+.gc-br { bottom: 15px; right: 15px; border-width: 0 1px 1px 0; border-bottom-right-radius: 6px; }
+
+.frosted-altar canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#guideCanvas { z-index: 2; }
+#inkCanvas   { z-index: 3; cursor: crosshair; }
+#fxCanvas    { z-index: 5; pointer-events: none; }
+
+.ritual-cinnabar-seal {
+  position: absolute;
+  right: 26px;
+  bottom: 26px;
+  z-index: 6;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(212, 58, 47, 0.94), rgba(138, 25, 19, 0.96));
+  border: 1.5px solid rgba(255, 195, 185, 0.55);
+  box-shadow:
+    0 6px 26px var(--cinnabar-glow),
+    inset 0 0 0 2px rgba(120, 18, 12, 0.6);
+  color: #fff6f2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Songti SC", "STSong", var(--font-engraved), serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 1px;
+  opacity: 0;
+  transform: scale(2.4) rotate(-8deg);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+
+.ritual-cinnabar-seal.stamped {
+  opacity: 1;
+  transform: scale(1) rotate(-3deg);
+}
+
+.pad-floating-tools {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 7;
+  display: flex;
+  gap: 8px;
+  transition: opacity 0.3s;
+}
+
+body.ritual-active .pad-floating-tools {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pad-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 236, 190, 0.22);
+  background: rgba(12, 12, 16, 0.48);
+  backdrop-filter: blur(8px);
+  color: var(--gold-11);
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pad-icon-btn:active { transform: scale(0.92); }
+
+.canvas-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: opacity 0.25s;
+}
+
+.placeholder-main {
+  font-family: var(--font-mystic);
+  font-style: italic;
+  font-size: 19px;
+  color: rgba(242, 217, 157, 0.34);
+  letter-spacing: 1.5px;
+}
+
+.placeholder-sub {
+  font-size: 11.5px;
+  color: rgba(171, 163, 150, 0.45);
+}
+
+.ritual-status-wrap {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.status-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--gold-11);
+  min-height: 20px;
+}
+
+.ember-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-10);
+  box-shadow: 0 0 10px var(--gold-10);
+  flex-shrink: 0;
+  animation: pulseEmber 2s infinite;
+}
+
+@keyframes pulseEmber {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.incense-progress {
+  width: 220px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  margin: 9px auto 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+body.ritual-active .incense-progress {
+  opacity: 1;
+}
+
+.incense-burn-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, transparent, var(--gold-10), #fff4d2);
+  box-shadow: 0 0 10px var(--gold-10);
+  transition: width 0.4s ease;
+}
+
+/* ==========================================================================
+   SCREEN 3: FROSTED OBSIDIAN & GOLD TALISMAN RESULT DOSSIER
+   ========================================================================== */
+.res-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.gold-outline-pill {
+  border: 1px solid var(--gold-border-bright);
+  background: rgba(226, 188, 115, 0.12);
+  backdrop-filter: blur(12px);
+  color: var(--gold-11);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.asked-banner {
+  font-size: 12.5px;
+  color: var(--ash-11);
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--gold-border-soft);
+  margin-bottom: 14px;
+}
+
+.asked-banner strong {
+  color: var(--gold-12);
+}
+
+.hero-talisman-card {
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.talisman-top-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--gold-border-soft);
+}
+
+.mini-gold-mount {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 45%, #18161e 0%, #0a0a0f 100%);
+  border: 1px solid var(--gold-border-bright);
+  box-shadow: 0 0 22px rgba(214, 168, 86, 0.14);
+  padding: 6px;
+}
+
+.mini-gold-mount img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.seal-and-char {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.cinnabar-wax-stamp {
+  background: linear-gradient(135deg, #cd3b30, #8a1c15);
+  color: #fff7f4;
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 195, 185, 0.4);
+  font-family: var(--font-engraved);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  box-shadow: 0 4px 14px rgba(200, 55, 45, 0.38);
+}
+
+.char-display {
+  font-family: var(--font-mystic);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--gold-11);
+}
+
+.bone-caption {
+  font-size: 12.5px;
+  color: var(--ash-11);
+  margin-bottom: 5px;
+}
+
+.method-micro-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  color: var(--jade-science);
+  background: rgba(126, 203, 183, 0.10);
+  border: 1px solid rgba(126, 203, 183, 0.22);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.verdict-highlight {
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--gold-10);
+  margin-bottom: 14px;
+}
+
+.verdict-kicker {
+  display: block;
+  font-family: var(--font-engraved);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--gold-10);
+  margin-bottom: 5px;
+}
+
+.verdict-highlight p {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold-12);
+  line-height: 1.62;
+}
+
+.truth-quote {
+  font-family: var(--font-mystic);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.36;
+  color: var(--gold-11);
+  padding: 2px 4px 13px;
+}
+
+.bio-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 11px;
+  border-top: 1px solid var(--gold-border-soft);
+}
+
+.bio-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ash-11);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--gold-border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* 3-Lens Panels */
+.lens-tabs-wrap {
+  margin-bottom: 18px;
+}
+
+.lens-panel {
+  padding: 18px 20px;
+}
+
+.lens-title {
+  font-family: var(--font-engraved);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  color: var(--gold-11);
+}
+
+.lens-panel-science .lens-title {
+  color: var(--jade-science);
+}
+
+.lens-panel p {
+  font-size: 14.5px;
+  color: var(--gold-12);
+  opacity: 0.9;
+  line-height: 1.72;
+}
+
+/* Paywall & Protocol Sheet */
+.paywall-sheet {
+  padding: 22px 20px;
+}
+
+.paywall-eyebrow {
+  display: inline-block;
+  font-family: var(--font-engraved);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--gold-10);
+  margin-bottom: 6px;
+}
+
+.paywall-hook {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--gold-12);
+  line-height: 1.58;
+  margin-bottom: 16px;
+}
+
+.pricing-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.plan-card {
+  border: 1px solid var(--gold-border-soft);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 16px;
+  padding: 14px 15px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.plan-card.selected {
+  border-color: var(--gold-border-bright);
+  background: rgba(226, 188, 115, 0.11);
+  box-shadow: 0 0 22px rgba(214, 168, 86, 0.12);
+}
+
+.plan-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #cd3b30, #8a1c15);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.plan-main-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.plan-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--gold-12);
+}
+
+.plan-price-box {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.plan-orig {
+  font-size: 12px;
+  color: var(--ash-10);
+}
+
+.plan-price {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--gold-11);
+}
+
+.plan-desc {
+  font-size: 12px;
+  color: var(--ash-11);
+}
+
+.gold-solid-btn {
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #eccb85 0%, #ae8138 100%);
+  color: #130f09;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(214, 168, 86, 0.28);
+}
+
+.gold-solid-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.dual-bond-upsell {
+  margin-top: 13px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--gold-10);
+}
+
+/* Unlocked Stack */
+.unlocked-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.unlocked-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--jade-science);
+  background: rgba(126, 203, 183, 0.12);
+  border: 1px solid rgba(126, 203, 183, 0.25);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.core-shift-card {
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: rgba(226, 188, 115, 0.08);
+  border-left: 3px solid var(--gold-10);
+}
+
+.core-shift-card h3,
+.moves-card h3,
+.followup-top h3 {
+  font-family: var(--font-engraved);
+  font-size: 14px;
+  color: var(--gold-11);
+  margin-bottom: 6px;
+}
+
+.core-shift-card p {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--gold-12);
+  line-height: 1.62;
+}
+
+.moves-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.move-row {
+  padding: 13px 14px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--gold-border-soft);
+}
+
+.move-row strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--gold-10);
+  margin-bottom: 4px;
+}
+
+.move-row span {
+  font-size: 13.5px;
+  color: var(--gold-12);
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.risk-timing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 440px) {
+  .risk-timing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mini-callout {
+  padding: 13px 14px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--gold-border-soft);
+}
+
+.mini-callout h4 {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.taboo-callout h4 { color: #ef6d62; }
+.timing-callout h4 { color: var(--jade-science); }
+
+.mini-callout p {
+  font-size: 13px;
+  color: var(--ash-11);
+  line-height: 1.58;
+}
+
+/* Follow-up Chat */
+.followup-card {
+  padding-top: 14px;
+  border-top: 1px solid var(--gold-border-soft);
+}
+
+.followup-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.quota-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold-10);
+  background: rgba(226, 188, 115, 0.1);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.followup-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.chat-bubble {
+  font-size: 13.5px;
+  line-height: 1.6;
+  padding: 10px 14px;
+  border-radius: 16px;
+}
+
+.chat-user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #d7b16a, #9e7838);
+  color: #120e08;
+  font-weight: 600;
+  max-width: 84%;
+}
+
+.chat-oracle {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--gold-border-soft);
+  color: var(--gold-12);
+  max-width: 94%;
+}
+
+.followup-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.followup-bar input {
+  flex: 1;
+  border: 1px solid var(--gold-border-mid);
+  border-radius: 999px;
+  background: rgba(8, 8, 12, 0.6);
+  color: var(--gold-12);
+  padding: 10px 15px;
+  font-size: 14px;
+  outline: none;
+}
+
+.followup-bar input::placeholder {
+  color: var(--ash-10);
+}
+
+.send-gold-btn {
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e7c278, #ab7f37);
+  color: #130f09;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Dark-Gold Share Poster Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(4, 4, 7, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 400px;
+  background: #131110;
+  border: 1px solid var(--gold-border-mid);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.85);
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-11);
+  margin-bottom: 12px;
+}
+
+.close-btn {
+  border: none;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--ash-11);
+  cursor: pointer;
+}
+
+.poster-wrap {
+  width: 100%;
+  max-height: 60dvh;
+  display: flex;
+  justify-content: center;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--gold-border-mid);
+  margin-bottom: 10px;
+  background: #08080b;
+  transition: box-shadow 0.3s ease, transform 0.25s ease;
+}
+
+.poster-wrap.pulse-guide {
+  box-shadow: 0 0 0 2px var(--gold-11), 0 0 28px rgba(242, 217, 157, 0.45);
+  transform: scale(1.015);
+}
+
+#posterPreviewImg {
+  max-width: 100%;
+  max-height: 60dvh;
+  width: auto;
+  height: auto;
+  display: block;
+  /* Explicitly enable iOS Safari & WeChat native long-press "Save to Photos" callout! */
+  -webkit-touch-callout: default !important;
+  -webkit-user-select: auto !important;
+  user-select: auto !important;
+  pointer-events: auto !important;
+}
+
+.save-album-tip {
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--gold-11);
+  text-align: center;
+  background: rgba(226, 188, 115, 0.10);
+  border: 1px solid var(--gold-border-soft);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.save-album-tip strong {
+  color: #fff6dc;
+}
+
+
+/* ==========================================================================
+   PRODUCTION v3: REDEEM CODE DRAWER & WECHAT QR PAY BOX
+   ========================================================================== */
+.wechat-qr-pay-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--gold-border-mid);
+  text-align: center;
+}
+
+.wechat-qr-title {
+  font-size: 12.5px;
+  color: var(--gold-11);
+  margin-bottom: 10px;
+}
+
+#wechatQrImg {
+  width: 168px;
+  height: 168px;
+  border-radius: 10px;
+  background: #fff;
+  padding: 6px;
+  display: inline-block;
+}
+
+.redeem-drawer {
+  margin-top: 11px;
+  text-align: center;
+}
+
+.redeem-toggle-link {
+  border: none;
+  background: none;
+  color: var(--ash-11);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.2s;
+}
+
+.redeem-toggle-link:hover {
+  color: var(--gold-11);
+}
+
+.redeem-form-wrap {
+  margin-top: 8px;
+}
+
+.redeem-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.redeem-bar input {
+  flex: 1;
+  background: rgba(8, 8, 12, 0.72);
+  border: 1px solid var(--gold-border-soft);
+  border-radius: 11px;
+  padding: 9px 12px;
+  color: var(--gold-12);
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.redeem-bar input:focus {
+  border-color: var(--gold-10);
+}
+
+.redeem-shop-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--gold-11);
+  text-decoration: none;
+}
+
+.redeem-shop-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: glyph-oracle
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: glyph-oracle-sqlite
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "8765"
+      - key: DATA_DIR
+        value: "/data"
+      - key: PAYMENT_MODE
+        value: "live"
+      - key: LLM_MODEL
+        value: "MiniMax-M4-Highspeed"
+      - key: LLM_API_KEY
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>一字触机 · GLYPH ORACLE</title>
+  <!-- Fontsource Mystical & Classical Display Fonts (Fast Global + CN jsDelivr CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/500.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400-italic.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600-italic.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-market="cn">
+  <!-- ======================================================================
+       DEEP LUMINOUS COSMOS & SACRED EASTERN ASTROLABE (Refracts through glass!)
+       ====================================================================== -->
+  <div class="cosmos-stage" aria-hidden="true">
+    <div class="nebula-orb nebula-gold"></div>
+    <div class="nebula-orb nebula-crimson"></div>
+
+    <div class="astrolabe-wrap">
+      <!-- Outer 28-Mansion & Solar-Term Ring -->
+      <svg class="astro-outer" viewBox="0 0 600 600" fill="none" stroke="#e2bc73">
+        <circle cx="300" cy="300" r="286" stroke-width="0.9" stroke-dasharray="2 8" />
+        <circle cx="300" cy="300" r="258" stroke-width="0.7" opacity="0.75" />
+        <polygon points="300,42 482,118 558,300 482,482 300,558 118,482 42,300 118,118" stroke-width="0.7" opacity="0.65" />
+        <line x1="300" y1="14" x2="300" y2="586" stroke-width="0.45" opacity="0.45" />
+        <line x1="14" y1="300" x2="586" y2="300" stroke-width="0.45" opacity="0.45" />
+      </svg>
+
+      <!-- Inner Counter-Rotating Bagua & Nine-Palace Ring -->
+      <svg class="astro-inner" viewBox="0 0 460 460" fill="none" stroke="#f2d99d">
+        <circle cx="230" cy="230" r="214" stroke-width="0.9" stroke-dasharray="10 6" opacity="0.7" />
+        <circle cx="230" cy="230" r="164" stroke-width="0.8" opacity="0.6" />
+        <rect x="114" y="114" width="232" height="232" stroke-width="0.65" opacity="0.45" transform="rotate(45 230 230)" />
+        <rect x="114" y="114" width="232" height="232" stroke-width="0.65" opacity="0.45" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="sanctuary-shell">
+    <!-- Single-Line Mobile Header -->
+    <header class="app-header">
+      <div class="brand-lockup" id="brandHomeBtn" role="button" tabindex="0">
+        <span class="trigram-mark">☲</span>
+        <span class="brand-name" id="brandTitle">一 字 触 机</span>
+      </div>
+
+      <div class="market-pill-group" id="marketToggle" role="group" aria-label="Market Edition">
+        <button type="button" class="market-opt active" data-market="cn">国内版 ¥</button>
+        <button type="button" class="market-opt" data-market="global">Global $</button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         SCREEN 0: HYPNOTIC EASTERN MYSTICISM COVER PORTAL
+         ==================================================================== -->
+    <section id="screenCover" class="screen-view cover-view">
+      <canvas id="coverDustCanvas" class="cover-dust-canvas" width="720" height="1280" aria-hidden="true"></canvas>
+
+      <div class="cover-centerpiece">
+        <!-- Living Triple-Ring Celestial Medallion -->
+        <div class="portal-medallion" id="coverPortalBtn" role="button" tabindex="0" aria-label="Enter Sanctuary">
+          <div class="portal-halo"></div>
+
+          <!-- Rotating Bagua & 28-Mansion Sacred Ring -->
+          <svg class="portal-ring-outer" viewBox="0 0 320 320" fill="none">
+            <circle cx="160" cy="160" r="152" stroke="rgba(232,196,124,0.32)" stroke-width="1" stroke-dasharray="2 6" />
+            <circle cx="160" cy="160" r="136" stroke="rgba(232,196,124,0.22)" stroke-width="0.8" />
+            <polygon points="160,24 256,64 296,160 256,256 160,296 64,256 24,160 64,64" stroke="rgba(232,196,124,0.24)" stroke-width="0.8" />
+          </svg>
+
+          <!-- Counter-Rotating Trigram Ring -->
+          <div class="portal-trigram-orbit" aria-hidden="true">
+            <span style="--i:0">乾</span>
+            <span style="--i:1">兑</span>
+            <span style="--i:2">离</span>
+            <span style="--i:3">震</span>
+            <span style="--i:4">巽</span>
+            <span style="--i:5">坎</span>
+            <span style="--i:6">艮</span>
+            <span style="--i:7">坤</span>
+          </div>
+
+          <!-- Frosted Obsidian Core with Morphing 24K Gold Glyph -->
+          <div class="portal-crystal-core">
+            <span class="morph-glyph" id="coverMorphGlyph">机</span>
+            <span class="core-cinnabar-dot" id="coverCoreSeal">敕</span>
+          </div>
+        </div>
+
+        <!-- Monumental Metallic-Gold Typography -->
+        <p class="cover-eyebrow" id="coverEyebrow">东方古法字触 × 书写微动作神经学</p>
+        <h1 class="cover-headline" id="coverHeadline">一 字 窥 天 机</h1>
+        <p class="cover-tagline" id="coverTagline">
+          “落笔的每一次毫厘迟疑，都在泄露潜意识早已写好的结局。”
+        </p>
+
+        <div class="cover-pillars" id="coverPillars">
+          <span>✦ 狼毫泥金手写</span>
+          <span>✦ 毫秒顿笔捕心</span>
+          <span>✦ 一字成谶</span>
+        </div>
+      </div>
+
+      <!-- Pulsing Ritual Entry CTA -->
+      <div class="cover-cta-wrap">
+        <button type="button" class="portal-enter-btn" id="btnEnterSanctuary">
+          <span class="portal-btn-aura"></span>
+          <span id="coverBtnText">轻 触 启 阵 · 落 笔 问 心</span>
+          <span class="seal-gem" id="coverSealChip">启</span>
+        </button>
+        <p class="cover-footnote" id="coverFootnote">无需懂书法 · 仅凭指尖一字窥见破局真机</p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 1: FOCUS INQUIRY (Frosted Crystal Inquiry Sanctuary)
+         ==================================================================== -->
+    <main id="screenAsk" class="screen-view hidden">
+      <div class="crest-eyebrow">
+        <span class="trigram-strip">☰ ☲ ☵ ☷</span>
+        <span class="step-label" id="stepTag1">SANCTUARY · STEP 01</span>
+      </div>
+
+      <h1 class="hero-prompt" id="heroAskTitle">此刻，哪件事最令你悬心未决？</h1>
+      <p class="hero-sub" id="heroAskSub">问题越具体，泥金笔势照见的潜意识真机越锋利</p>
+
+      <!-- Frosted Segmented Topic Bar -->
+      <nav class="frosted-seg-bar" id="domainBar" aria-label="Topic"></nav>
+
+      <!-- Smoked Frosted-Crystal Question Card -->
+      <div class="frosted-card ask-card">
+        <textarea
+          id="questionInput"
+          rows="3"
+          maxlength="180"
+          placeholder="例如：我手头的几个创意，哪个最能赚到钱？"
+        ></textarea>
+
+        <!-- Auto-highlighting Comparison Options Drawer -->
+        <div class="compare-drawer" id="compareDrawer">
+          <button type="button" class="compare-toggle-btn" id="btnToggleCompare">
+            <span id="lblCompareToggle">+ 填入备选项 A / B（选填，直接帮你拍板选哪一个）</span>
+          </button>
+          <div class="compare-input-wrap hidden" id="compareInputWrap">
+            <input
+              type="text"
+              id="optionsInput"
+              maxlength="160"
+              placeholder="例：省钱社区 / 手写测字 / 咖啡交友"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- One-Tap Curated Frosted Prompts -->
+      <div class="curated-list" id="quickQuestions"></div>
+
+      <!-- Bottom Ritual Trigger -->
+      <div class="bottom-cta-stack">
+        <button type="button" class="cast-btn" id="btnGoDraw">
+          <span id="btnGoDrawText">入阵 · 凝神落墨</span>
+          <span class="seal-gem">启</span>
+        </button>
+        <button type="button" class="cta-whisper-link" id="btnBlindSkip">
+          <span id="btnBlindSkipText">不立文字 · 直接落笔盲断窥心 →</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         SCREEN 2: FROSTED CRYSTAL CALLIGRAPHY ALTAR + IN-PLACE 4-PHASE RITUAL
+         ==================================================================== -->
+    <section id="screenDraw" class="screen-view hidden">
+      <div class="draw-topbar" id="drawTopbar">
+        <button type="button" class="glass-nav-btn" id="btnBackToAsk">
+          <span id="lblBack">← 改问</span>
+        </button>
+
+        <span class="whisper-q" id="drawQuestionWhisper"></span>
+
+        <!-- Mini Borderless Memory Badge (preserves 100% spatial personality!) -->
+        <button type="button" class="mini-ref-pill hidden" id="miniRefBadge" title="Flash reference 1s">
+          <span class="mini-ref-label" id="miniRefLabel">观想</span>
+          <strong class="mini-ref-char" id="miniRefChar">山</strong>
+        </button>
+      </div>
+
+      <p class="altar-instruction" id="heroDrawSub">
+        狼毫泥金 · 空白琉璃落笔（无底板框束，完整保留你的长短与空间心画）
+      </p>
+
+      <!-- Mode & Flash-Imprint Sigil Tray -->
+      <div class="sigil-tray" id="traceChips" aria-label="Glyph Modes"></div>
+
+      <!-- Translucent Smoked Frosted-Crystal Writing Altar -->
+      <div class="frosted-altar" id="frostedAltar">
+        <span class="glass-corner gc-tl"></span>
+        <span class="glass-corner gc-tr"></span>
+        <span class="glass-corner gc-bl"></span>
+        <span class="glass-corner gc-br"></span>
+
+        <canvas id="guideCanvas" width="680" height="680"></canvas>
+        <canvas id="inkCanvas" width="680" height="680"></canvas>
+        <canvas id="fxCanvas" width="680" height="680"></canvas>
+
+        <!-- Phase-3 Descending Glowing Cinnabar Talisman Stamp -->
+        <div class="ritual-cinnabar-seal" id="ritualSeal">
+          <span id="ritualSealTop">天机</span>
+          <span id="ritualSealBot">敕印</span>
+        </div>
+
+        <!-- Floating Undo / Clear Glass Buttons -->
+        <div class="pad-floating-tools" id="padTools">
+          <button type="button" class="pad-icon-btn" id="btnUndo" title="Undo">↺</button>
+          <button type="button" class="pad-icon-btn" id="btnClear" title="Clear">✕</button>
+        </div>
+
+        <div class="canvas-placeholder" id="canvasPlaceholder">
+          <span class="placeholder-main" id="placeholderText">指尖落墨 · 一字成机</span>
+          <span class="placeholder-sub" id="placeholderSub">快掠飞白出锋 · 慢按饱墨藏锋</span>
+        </div>
+      </div>
+
+      <!-- Live Biometric & 4-Phase Waiting Ceremony Status -->
+      <div class="ritual-status-wrap">
+        <div class="status-line">
+          <span class="ember-dot"></span>
+          <span id="teleLiveText">星盘待命 · 实时捕捉落笔潜伏期、空间偏正与末笔锋势</span>
+        </div>
+        <div class="incense-progress">
+          <div class="incense-burn-fill" id="burnFill"></div>
+        </div>
+      </div>
+
+      <div class="bottom-cta-stack">
+        <button type="button" class="cast-btn" id="btnSubmit" disabled>
+          <span id="btnSubmitText">凝神落印 · 启阵解字</span>
+          <span class="seal-gem" id="btnSealChip">敕</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 3: FROSTED OBSIDIAN & GOLD TALISMAN VERDICT + LOCALIZED PAYWALL
+         ==================================================================== -->
+    <section id="screenResult" class="screen-view hidden">
+      <div class="res-nav-row">
+        <button type="button" class="glass-nav-btn" id="btnResetTop">
+          <span id="btnResetTopText">← 再测一事</span>
+        </button>
+        <button type="button" class="gold-outline-pill" id="btnOpenPoster">
+          <span id="btnPosterText">✦ 保存黑金灵签卡</span>
+        </button>
+      </div>
+
+      <!-- Question Echo Pill -->
+      <div class="asked-banner" id="resQuestionEcho"></div>
+
+      <!-- Hero Frosted Talisman Verdict Card -->
+      <article class="frosted-card hero-talisman-card">
+        <div class="talisman-top-row">
+          <div class="mini-gold-mount">
+            <img id="resGlyphImg" alt="Your golden calligraphy" />
+          </div>
+          <div class="talisman-meta">
+            <div class="seal-and-char">
+              <span class="cinnabar-wax-stamp" id="resVerdictSeal">选轻弃重</span>
+              <span class="char-display" id="resDetectedChar">「字」</span>
+            </div>
+            <p class="bone-caption" id="resPinyinMeaning"></p>
+            <span class="method-micro-tag" id="resMethodTag"></span>
+          </div>
+        </div>
+
+        <!-- Direct Question-Locked Verdict -->
+        <div class="verdict-highlight">
+          <span class="verdict-kicker" id="hdrDirectVerdict">扣题直断</span>
+          <p id="resDirectVerdict"></p>
+        </div>
+
+        <!-- Sacred Talisman Lot Prophecy (谶语) + Personal Insight -->
+        <blockquote class="truth-quote" id="resProphecy"></blockquote>
+
+        <!-- Biometric Evidence Pills -->
+        <div class="bio-chips" id="resTeleBadges"></div>
+      </article>
+
+      <!-- Segmented 3-Lens Frosted Tabs -->
+      <div class="lens-tabs-wrap">
+        <div class="frosted-seg-bar lens-bar" role="tablist">
+          <button type="button" class="seg-btn active" data-lens="heart" id="tabHeart">心画破绽</button>
+          <button type="button" class="seg-btn" data-lens="glyph" id="tabGlyph">字象对号</button>
+          <button type="button" class="seg-btn" data-lens="science" id="tabScience">科学解码</button>
+        </div>
+
+        <div class="frosted-card lens-panel" id="panelHeart">
+          <h3 class="lens-title" id="hdrBrushMirror">潜意识微动作泄密</h3>
+          <p id="resBrushMirror"></p>
+        </div>
+
+        <div class="frosted-card lens-panel hidden" id="panelGlyph">
+          <h3 class="lens-title" id="hdrGlyphDissection">结构空间与现实博弈映射</h3>
+          <p id="resGlyphDissection"></p>
+        </div>
+
+        <div class="frosted-card lens-panel lens-panel-science hidden" id="panelScience">
+          <h3 class="lens-title" id="hdrScienceRationale">认知与书写运动神经学依据</h3>
+          <p id="resScienceRationale"></p>
+        </div>
+      </div>
+
+      <!-- Localized Two-Plan Frosted Gold Paywall / Unlocked Protocol -->
+      <div class="frosted-card paywall-sheet" id="deepCard">
+        <!-- LOCKED VIEW -->
+        <div id="paywallLocked">
+          <div class="paywall-head">
+            <span class="paywall-eyebrow" id="lblDeepBadge">合字开方 · 深度破局秘卷</span>
+            <p class="paywall-hook" id="resPaywallTeaser"></p>
+          </div>
+
+          <div class="pricing-grid" id="pricingGrid">
+            <div class="plan-card selected" data-plan="single" id="planSingle">
+              <div class="plan-badge" id="plan1Badge">新人首单特惠</div>
+              <div class="plan-main-row">
+                <span class="plan-name" id="plan1Name">单次深度破局处方</span>
+                <div class="plan-price-box">
+                  <s class="plan-orig" id="plan1Orig">¥9.9</s>
+                  <strong class="plan-price" id="plan1Price">¥3.9</strong>
+                </div>
+              </div>
+              <p class="plan-desc" id="plan1Desc">含本次合字转局总纲 + 7日行动三策 + 末笔大忌 + 2次一对一追问</p>
+            </div>
+
+            <div class="plan-card" data-plan="pass" id="planPass">
+              <div class="plan-main-row">
+                <span class="plan-name" id="plan2Name">三次随心卡（不自动续费）</span>
+                <div class="plan-price-box">
+                  <strong class="plan-price" id="plan2Price">¥16.8</strong>
+                </div>
+              </div>
+              <p class="plan-desc" id="plan2Desc">随时可测 3 件事 · 含每日心象校准签 · 永久有效</p>
+            </div>
+          </div>
+
+          <button type="button" class="gold-solid-btn" id="btnUnlock">
+            <span id="btnUnlockText">微信支付 ¥3.9 开启秘卷</span>
+          </button>
+
+          <!-- Desktop WeChat Native QR Scan-to-Pay Box (auto-shown when Xunhupay returns QR) -->
+          <div class="wechat-qr-pay-box hidden" id="wechatQrBox">
+            <p class="wechat-qr-title" id="wechatQrTitle">请使用微信扫码完成支付（支付后自动启封）</p>
+            <img id="wechatQrImg" alt="WeChat Pay QR" />
+          </div>
+
+          <!-- Activation / Redeem Code Drawer (Xiaohongshu / WeChat / VIP Pass Code) -->
+          <div class="redeem-drawer" id="redeemDrawer">
+            <button type="button" class="redeem-toggle-link" id="btnToggleRedeem">
+              <span id="lblRedeemToggle">已有启封口令码 / 兑换码？点此输入 →</span>
+            </button>
+            <div class="redeem-form-wrap hidden" id="redeemFormWrap">
+              <div class="redeem-bar">
+                <input
+                  type="text"
+                  id="redeemCodeInput"
+                  maxlength="24"
+                  placeholder="输入8位启封口令码"
+                />
+                <button type="button" class="send-gold-btn" id="btnRedeemApply">启封</button>
+              </div>
+              <a class="redeem-shop-link hidden" id="redeemShopLink" href="#" target="_blank" rel="noopener">
+                ✦ 点击前往自动发卡页获取启封口令码 →
+              </a>
+            </div>
+          </div>
+
+          <div class="dual-bond-upsell" id="dualBondUpsell">
+            <span id="lblDualBond">✦ 双人合字测关系（邀对方同落一字合看主导权）· ¥29.9 即将开启</span>
+          </div>
+        </div>
+
+        <!-- UNLOCKED PROTOCOL VIEW -->
+        <div id="paywallUnlocked" class="hidden unlocked-stack">
+          <div class="protocol-badge-row">
+            <span class="unlocked-pill" id="lblUnlockedPill">✦ 深度破局秘卷已启封</span>
+          </div>
+
+          <div class="core-shift-card">
+            <h3 id="hdrCoreShift">破局总纲</h3>
+            <p id="resCoreShift"></p>
+          </div>
+
+          <div class="moves-card">
+            <h3 id="hdrThreeActions">7日破局三策</h3>
+            <div class="moves-list" id="resThreeActions"></div>
+          </div>
+
+          <div class="risk-timing-grid">
+            <div class="mini-callout taboo-callout">
+              <h4 id="hdrTaboo">末笔泄密大忌</h4>
+              <p id="resTaboo"></p>
+            </div>
+            <div class="mini-callout timing-callout">
+              <h4 id="hdrTiming">应期与决策窗口</h4>
+              <p id="resTiming"></p>
+            </div>
+          </div>
+
+          <!-- 1-on-1 Follow-up Chat -->
+          <div class="followup-card">
+            <div class="followup-top">
+              <h3 id="hdrFollowup">顺势深推</h3>
+              <span class="quota-tag" id="followupQuota">剩余 2 次</span>
+            </div>
+            <div class="followup-thread" id="followupThread"></div>
+            <form id="followupForm" class="followup-bar">
+              <input
+                type="text"
+                id="followupInput"
+                maxlength="140"
+                placeholder="紧扣此字继续追问细节…"
+              />
+              <button type="submit" class="send-gold-btn" id="btnSendFollowup">追问</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Dark-Obsidian & Molten-Gold Shareable Talisman Modal (CN 3:4 / Global 9:16) -->
+  <div class="modal-backdrop hidden" id="posterModal">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span id="modalTitle">黑金泥金灵签卡 (3:4)</span>
+        <button type="button" class="close-btn" id="btnCloseModal">&times;</button>
+      </div>
+      <div class="poster-wrap">
+        <!-- Hidden offscreen renderer canvas + Real <img> so iOS Safari & WeChat support Long-Press -> Save to Photos Album! -->
+        <canvas id="posterCanvas" width="900" height="1200" class="hidden"></canvas>
+        <img id="posterPreviewImg" alt="Shareable Talisman Card" />
+      </div>
+      <p class="save-album-tip" id="posterAlbumTip">
+        ✦ 手机请直接<strong>「长按上方灵签图片」</strong>→ 选择<strong>「存储到“照片”」</strong>即可存入相册
+      </p>
+      <button type="button" class="gold-solid-btn" id="btnDownloadPoster">
+        <span id="btnDownloadText">分享 / 存入系统相册</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
